@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8fb">
+<title>My Wins</title>
+<style>
+:root{--bg:#fff8fb;--card:#fff;--ink:#493b48;--muted:#9a8998;--pink:#f4dce8;--lav:#e9e2f8;--mint:#e1f1e8;--peach:#fae9dc;--line:#f0e6ed;--accent:#b9789b;--shadow:0 8px 28px rgba(115,77,101,.07)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff8fb 0%,#fbf8ff 55%,#f9fcfa 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{max-width:540px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 22px}
+h1{font-size:29px;letter-spacing:-.8px;margin:0;font-weight:750}.subtitle{font-size:13px;color:var(--muted);margin-top:5px}
+.date-pill{border:1px solid var(--line);background:#fff;border-radius:18px;padding:9px 12px;color:#876b80;font-size:12px;font-weight:650}
+.progress{background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px 18px;margin-bottom:22px;box-shadow:var(--shadow)}
+.progress-top{display:flex;justify-content:space-between;align-items:center}.progress-number{font-size:25px;font-weight:750;color:#9d6f91}.progress-label{font-size:12px;color:var(--muted)}
+.track{height:8px;background:#f5edf2;border-radius:20px;margin-top:13px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#d6a7c2,#b5a6dc);border-radius:20px;transition:width .2s}
+.section-title{font-size:16px;font-weight:750;margin:0 2px 12px}
+.habits{display:grid;gap:12px}.habit{background:#fff;border:1px solid var(--line);border-radius:21px;padding:16px;box-shadow:var(--shadow)}
+.habit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.habit-name{font-weight:700;font-size:16px}.habit-note{font-size:11px;color:var(--muted);margin-top:4px}
+.icon-btn{border:0;background:#faf5f8;color:#9c8294;width:32px;height:32px;border-radius:11px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.level{border:1px solid transparent;border-radius:13px;padding:11px 5px;background:#fbf5f8;color:#8c7184;text-align:center;min-height:54px}.level:nth-child(2){background:#f6f2fb}.level:nth-child(3){background:#f0f8f3}.level strong{display:block;font-size:13px}.level small{font-size:10px;opacity:.8;display:block;margin-top:3px}.level.selected{outline:2px solid #c58eae;background:#f8eaf2;color:#7d4d6c}.level.selected:nth-child(2){outline-color:#b5a5d9;background:#eee8fa;color:#66558a}.level.selected:nth-child(3){outline-color:#91bea4;background:#e3f3e9;color:#4f8062}
+.empty{background:#fff;border:1px dashed #e8d7e2;border-radius:20px;padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.add{margin-top:15px;width:100%;border:0;border-radius:16px;padding:15px;background:#f1e4ed;color:#865b78;font-weight:700;font-size:14px}
+.bottom{display:flex;justify-content:center;gap:8px;margin-top:22px}.tab{border:0;background:transparent;color:#a18d9d;padding:9px 13px;border-radius:13px;font-size:12px}.tab.active{background:#fff;color:#865b78;box-shadow:var(--shadow)}
+.panel{display:none}.panel.active{display:block}
+.history-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px}.history-date{font-weight:700;font-size:14px}.history-detail{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.modal-back{position:fixed;inset:0;background:#493b4855;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal-back.show{display:flex}.modal{background:#fffafd;width:min(100%,520px);border-radius:25px;padding:21px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;box-shadow:0 10px 50px #493b4833}
+.modal h2{margin:0 0 16px;font-size:20px}.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;color:#927d8d;margin-bottom:6px}.field input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;color:var(--ink);outline:none}.field input:focus{border-color:#c58eae}
+.modal-actions{display:flex;gap:9px;margin-top:18px}.primary,.secondary{flex:1;border:0;border-radius:13px;padding:13px;font-weight:700}.primary{background:#e9d7e4;color:#774d6c}.secondary{background:#f6f0f4;color:#927d8d}
+.footer-note{text-align:center;color:#b19eac;font-size:10px;margin-top:19px}
+@media(min-width:600px){.app{padding-top:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>My Wins <span aria-hidden="true">🌷</span></h1><div class="subtitle">Little steps. Lovely progress.</div></div><div class="date-pill" id="todayLabel"></div></header>
+<section class="progress"><div class="progress-top"><div><div class="progress-number" id="progressNumber">0 / 0</div><div class="progress-label">habits completed today</div></div><div style="font-size:25px">✨</div></div><div class="track"><div class="fill" id="progressFill"></div></div></section>
+<div id="todayPanel" class="panel active"><h2 class="section-title">Today's habits</h2><div class="habits" id="habitList"></div><button class="add" id="addBtn">＋ Add a habit</button></div>
+<div id="historyPanel" class="panel"><h2 class="section-title">Your little wins</h2><div id="historyList"></div></div>
+<div id="settingsPanel" class="panel"><h2 class="section-title">A little about My Wins</h2><div class="history-card"><div class="history-date">Your habits stay on this iPhone</div><div class="history-detail">This first version saves information in this browser on this device. It does not create an online account or sync to another phone. Avoid clearing Safari website data if you want to keep your history.</div></div><button class="add" id="exportBtn">Download a backup</button><button class="add" id="clearBtn" style="background:#fbefef;color:#a16c75">Clear all app data</button></div>
+<nav class="bottom"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">More</button></nav>
+<div class="footer-note">No pressure. Every small win counts. 💗</div>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">Add a habit</h2><form id="habitForm">
+<label class="field"><span>Habit name</span><input id="habitName" maxlength="40" placeholder="e.g. Reading" required></label>
+<label class="field"><span>Level 1 – a small start</span><input id="level1" maxlength="32" placeholder="e.g. 2 pages" required></label>
+<label class="field"><span>Level 2 – a little more</span><input id="level2" maxlength="32" placeholder="e.g. 5 pages" required></label>
+<label class="field"><span>Level 3 – your big win</span><input id="level3" maxlength="32" placeholder="e.g. 10 pages" required></label>
+<div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit">Save habit</button></div>
+</form></div></div>
+<script>
+(()=>{
+const KEY='my-wins-local-v1';let data={habits:[],logs:{}};let editing=null;
+const $=id=>document.getElementById(id);
+const day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.habits)&&x.logs)data=x}catch(e){}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const log=()=>data.logs[day()]||(data.logs[day()]={});
+const completed=()=>data.habits.filter(h=>log()[h.id]).length;
+function render(){
+ $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const done=completed(),total=data.habits.length;$('progressNumber').textContent=`${done} / ${total}`;$('progressFill').style.width=total?`${done/total*100}%`:'0%';
+ const list=$('habitList');
+ if(!total){list.innerHTML='<div class="empty">Your first habit can be something tiny.<br>Tap below and create your first win. 🌱</div>'}
+ else list.innerHTML=data.habits.map(h=>{const selected=log()[h.id]||0;return `<article class="habit"><div class="habit-head"><div><div class="habit-name">${esc(h.name)}</div><div class="habit-note">${selected?`Today’s win: ${esc(h.levels[selected-1])}`:'Choose the level that feels right today'}</div></div><button class="icon-btn" data-edit="${h.id}" aria-label="Edit ${esc(h.name)}">···</button></div><div class="levels">${h.levels.map((v,i)=>`<button class="level ${selected===i+1?'selected':''}" data-level="${h.id}" data-value="${i+1}"><strong>${esc(v)}</strong><small>Level ${i+1}</small></button>`).join('')}</div></article>`}).join('');
+ list.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.level,n=Number(b.dataset.value);if(log()[id]===n)delete log()[id];else log()[id]=n;save();render()}));
+ list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)));
+ renderHistory();
+}
+function openEdit(id=null){editing=id;const h=id?data.habits.find(x=>x.id===id):null;$('modalTitle').textContent=h?'Edit habit':'Add a habit';$('habitName').value=h?.name||'';['level1','level2','level3'].forEach((k,i)=>$(k).value=h?.levels[i]||'');$('modalBack').classList.add('show');setTimeout(()=>$('habitName').focus(),100)}
+function closeModal(){$('modalBack').classList.remove('show');$('habitForm').reset();editing=null}
+$('addBtn').onclick=()=>openEdit();$('cancelBtn').onclick=closeModal;
+$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
+$('habitForm').onsubmit=e=>{e.preventDefault();const h={id:editing||('h'+Date.now()),name:$('habitName').value.trim(),levels:[$('level1').value.trim(),$('level2').value.trim(),$('level3').value.trim()]};if(editing){const i=data.habits.findIndex(x=>x.id===editing);data.habits[i]=h}else data.habits.push(h);save();closeModal();render()};
+function renderHistory(){const entries=Object.entries(data.logs).filter(([d,l])=>Object.values(l).some(Boolean)).sort((a,b)=>b[0].localeCompare(a[0]));$('historyList').innerHTML=entries.length?entries.map(([date,l])=>{const items=data.habits.filter(h=>l[h.id]).map(h=>`${h.name}: ${h.levels[l[h.id]-1]}`);return `<div class="history-card"><div class="history-date">${new Date(date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'})}</div><div class="history-detail">${items.length?items.map(esc).join(' · '):'Saved habit entry'}</div></div>`}).join(''):'<div class="empty">Your completed habits will appear here.<br>One small step at a time. 🌸</div>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['today','history','settings'].forEach(t=>$ (t+'Panel').classList.toggle('active',t===b.dataset.tab))});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-wins-backup.json';a.click();URL.revokeObjectURL(url)};
+$('clearBtn').onclick=()=>{if(confirm('This will permanently delete all habits and history saved in this browser. Continue?')){data={habits:[],logs:{}};save();render()}};
+read();render();
+})();
+</script>
+</body>
+</html>
