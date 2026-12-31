@@ -1,16 +1,7 @@
-MY WINS — ANDROID INSTALLABLE VERSION
+MY WINS — UPDATE-AWARE PACKAGE
 
-Upload every item in this folder to the ROOT of your existing GitHub repository:
-- index.html
-- manifest.webmanifest
-- sw.js
-- icons/ (the whole folder)
+Upload ALL files in this folder to the ROOT of the existing GitHub repository, replacing the existing files. Keep the icons at the repository root.
 
-Keep the existing repository name and GitHub Pages settings. Do not upload the ZIP itself as the website.
+New file: version.json. The app checks this file periodically and displays an “Update now” prompt when a newer app version is published. The service worker cache has also been updated and page navigation prefers the latest published page, with offline fallback.
 
-Habit start date and completion rate:
-Each habit has an editable Start Date. Its completion rate is completed days (Win, Big Win or Great Win) divided by calendar days from that Start Date through today, inclusive. Misses and unrecorded days count as not completed. Changing the Start Date resets the measurement window; it does not delete old records. The overall Summary also excludes dates before each habit's Start Date.
-
-Existing habit data is preserved because the app continues using localStorage key "my-wins-v2". For older habits without a saved start date, the earliest existing log date is used as the initial start date (or today if there are no logs).
-
-Data remains on the same browser/device; it is not cloud-synced.
+Existing localStorage key remains my-wins-v2; this update does not intentionally clear habit records.
