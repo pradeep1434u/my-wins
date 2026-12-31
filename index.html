@@ -6,8 +6,13 @@
 #mywins-update-banner{display:none;position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));padding:12px 14px;border:1px solid #d9c7e8;border-radius:16px;background:#fffaff;box-shadow:0 8px 28px #493b4828;color:#493b48;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;align-items:center;justify-content:space-between;gap:12px}
 #mywins-update-banner button{border:0;border-radius:12px;background:linear-gradient(135deg,#bd6f9b,#8d79bd);color:#fff;font-weight:750;padding:10px 14px;white-space:nowrap}
 </style>
+
+<style id="mywins-update-ui">
+#mywins-update-banner{display:none;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));padding:12px 14px;border:1px solid #d9c7e8;border-radius:16px;background:#fffaff;box-shadow:0 8px 28px #493b4828;color:#493b48;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;align-items:center;justify-content:space-between;gap:12px}
+#mywins-update-banner button{border:0;border-radius:12px;background:linear-gradient(135deg,#bd6f9b,#8d79bd);color:#fff;font-weight:750;padding:10px 14px;white-space:nowrap}
+</style>
 </head><body><main class="app">
-<header><div><div class="brand">My Wins 🌷</div><div class="sub">Little steps. Lovely progress.</div></div><div class="head-actions"><button class="install-btn" id="installApp" aria-label="Install My Wins" title="Install My Wins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></button><button class="top" id="today">Today</button></div></header>
+<header><div><div class="brand">My Wins 🌷 <span id="mywins-version" style="font-size:10px;font-weight:600;color:#927f98;vertical-align:middle">v2026.12.31.1</span></div><div class="sub">Little steps. Lovely progress.</div></div><div class="head-actions"><button class="install-btn" id="installApp" aria-label="Install My Wins" title="Install My Wins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></button><button class="top" id="today">Today</button></div></header>
 <section id="home" class="screen active"><div class="hero"><div class="to">DEAR SIRI,</div><h1>Make the journey feel like a win.</h1><p>Any big achievement is boring to achieve day on day. Success looks and feels amazing, but the steps towards it can feel boring.</p><p>So I made this app for you to make those steps interesting. Break your goals into small milestones and celebrate them every day. You simply get a Win, a Big Win or a Great Win. Keep showing up, and one day you'll look back and realise how far you've come — perhaps without even noticing when you achieved your goals.</p><div class="sig">Pradeep<br>With Care 💗</div></div><button class="cta" id="start">Let's begin</button><p class="small" style="text-align:center">Your pace. Your milestones. Your wins.</p></section>
 <section id="build" class="screen"><h2 class="title">Build your habits</h2><p class="desc">Give each habit its own metric and set a number for each milestone.</p><div id="buildlist"></div><button class="cta" id="add">＋ Create a habit</button><button class="secondary" id="gotrack" style="width:100%;margin-top:9px">Go to today's tracking →</button></section>
 <section id="track" class="screen"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2 class="title">Today's wins</h2><p class="small" id="tracksub">Choose what you achieved</p></div><input type="date" id="trackdate" style="max-width:145px;border:1px solid var(--line);border-radius:10px;padding:8px"></div><div id="tracklist"></div><div class="card"><b style="font-size:14px">Today at a glance</b><div class="stats" id="todaystats"></div></div></section>
@@ -75,4 +80,40 @@ installButton.addEventListener("click", async () => {
   }
 });
 window.addEventListener("appinstalled", () => { installButton.style.display = "none"; });
-</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => {  navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW registration failed", err)); });}</script></body></html>
+</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => {  navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW registration failed", err)); });}</script>
+<div id="mywins-update-banner" role="status" aria-live="polite">
+  <span>A newer My Wins version is available.</span>
+  <button id="mywins-update-now" type="button">Update now</button>
+</div>
+
+<script id="mywins-version-check">
+(function(){
+  const CURRENT_VERSION = "2026.12.31.1";
+  const banner = document.getElementById("mywins-update-banner");
+  const updateButton = document.getElementById("mywins-update-now");
+  async function checkMyWinsVersion(){
+    try {
+      const response = await fetch("./version.json?check=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) return;
+      const release = await response.json();
+      if (release.version && release.version !== CURRENT_VERSION) banner.style.display = "flex";
+    } catch (e) {}
+  }
+  updateButton.addEventListener("click", async function(){
+    updateButton.disabled = true;
+    updateButton.textContent = "Updating…";
+    try {
+      if ("serviceWorker" in navigator) {
+        const registration = await navigator.serviceWorker.getRegistration("./");
+        if (registration) await registration.update();
+      }
+    } catch (e) {}
+    window.location.reload();
+  });
+  checkMyWinsVersion();
+  window.addEventListener("focus", checkMyWinsVersion);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) checkMyWinsVersion(); });
+  setInterval(checkMyWinsVersion, 60000);
+})();
+</script>
+</body></html>
