@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-wins-pwa-20261231-3";
+const CACHE_NAME = "my-wins-pwa-v02-1";
 const APP_SHELL = [
   "./",
   "./index.html",
